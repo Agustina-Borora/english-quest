@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS teachers (
         name VARCHAR(80) NOT NULL,
         username VARCHAR(40) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
+        role VARCHAR(10) NOT NULL DEFAULT 'teacher',
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

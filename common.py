@@ -32,6 +32,12 @@ SCENES = {
     "park": {"name": "Park", "es": "Parque"},
     "zoo": {"name": "Zoo", "es": "Zoológico"},
     "beach": {"name": "Beach", "es": "Playa"},
+    "city": {"name": "City", "es": "Ciudad"},
+    "restaurant": {"name": "Restaurant", "es": "Restaurante"},
+    "hospital": {"name": "Hospital", "es": "Hospital"},
+    "stadium": {"name": "Stadium", "es": "Estadio"},
+    "airport": {"name": "Airport", "es": "Aeropuerto"},
+    "library": {"name": "Library", "es": "Biblioteca"},
 }
 
 DEFAULT_AVATAR = {"skin": 1, "hair": 0, "hairColor": 0, "eyes": 0, "top": 0, "topColor": 1,
@@ -57,8 +63,23 @@ def student_required(view):
     return wrapper
 
 
+def admin_required(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        if session.get("role") != "teacher":
+            return redirect(url_for("auth.login", next=request.full_path))
+        if session.get("teacher_role") != "admin":
+            return redirect(url_for("teacher.home"))
+        return view(*args, **kwargs)
+    return wrapper
+
+
 def current_teacher_id():
     return session.get("teacher_id") if session.get("role") == "teacher" else None
+
+
+def is_admin():
+    return session.get("role") == "teacher" and session.get("teacher_role") == "admin"
 
 
 def current_student_id():

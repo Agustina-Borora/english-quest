@@ -18,6 +18,7 @@ SCHEMA = [
         name VARCHAR(80) NOT NULL,
         username VARCHAR(40) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
+        role VARCHAR(10) NOT NULL DEFAULT 'teacher',
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )""",
     """CREATE TABLE IF NOT EXISTS students (
@@ -65,6 +66,12 @@ SCHEMA = [
         published TINYINT(1) NOT NULL DEFAULT 1,
         position INT NOT NULL DEFAULT 0,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
+    )""",
+    """CREATE TABLE IF NOT EXISTS seed_marks (
+        teacher_id INT NOT NULL,
+        mark VARCHAR(40) NOT NULL,
+        PRIMARY KEY (teacher_id, mark),
         FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE CASCADE
     )""",
     """CREATE TABLE IF NOT EXISTS custom_scenes (
@@ -164,6 +171,7 @@ MIGRATIONS = [
     ("lesson_topics", "position", "INT NOT NULL DEFAULT 0"),
     ("lesson_topics", "scene", "VARCHAR(20) NOT NULL DEFAULT ''"),
     ("lesson_topics", "activities", "VARCHAR(120) NOT NULL DEFAULT ''"),
+    ("teachers", "role", "VARCHAR(10) NOT NULL DEFAULT 'teacher' AFTER password_hash"),
 ]
 
 TABLE_OPTIONS =" ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
@@ -179,6 +187,9 @@ def get_conn(with_db=True):
         charset="utf8mb4",
         cursorclass=DictCursor,
         autocommit=True,
+        # Bases en la nube (Aiven, TiDB): conexión cifrada con SSL
+        ssl={"check_hostname": False} if config.DB_SSL else None,
+        connect_timeout=15,
     )
 
 

@@ -51,7 +51,25 @@ Por defecto usa el de Laragon: usuario `root` **sin contraseña**. Si el tuyo ti
 - Los celulares tienen que estar en **la misma red Wi-Fi** que la compu.
 - Si Windows pregunta por el Firewall, tocá **Permitir acceso**.
 
-## Subirlo a internet (Railway)
+## Subirlo a internet GRATIS (Render + Aiven)
+- **Render** corre la app (plan Free). Se "duerme" tras 15 min sin uso: la primera visita tarda ~1 minuto en despertar.
+- **Aiven** da la base MySQL gratis (1 GB). También sirve **TiDB Cloud Serverless** (compatible con MySQL).
+- `render.yaml` ya tiene todo configurado. Las tablas y lecciones se crean solas al arrancar.
+
+### 1. Base de datos en Aiven
+1. Crear cuenta en https://aiven.io → **Create service → MySQL → plan Free**.
+2. Cuando esté en *Running*, copiar la **Service URI** (empieza con `mysql://avnadmin:...` y termina en `?ssl-mode=REQUIRED`).
+3. (Opcional) Para llevar los datos de tu compu: en HeidiSQL (Laragon) conectarse con host, puerto, usuario y clave de Aiven (marcar **SSL**) y ejecutar `english_quest.sql` dentro de `defaultdb`.
+
+### 2. App en Render
+1. Subir los cambios a GitHub (`git add . && git commit && git push`).
+2. En https://render.com → **New → Blueprint** → elegir el repositorio `english-quest`.
+3. Cuando pida `MYSQL_URL`, pegar la Service URI de Aiven. `SECRET_KEY` y `DB_SSL` se completan solos.
+4. Esperar el deploy y abrir `https://english-quest-xxxx.onrender.com`. El QR usa esa dirección sola.
+
+Cada `git push` vuelve a publicar. Si algo falla, mirar la pestaña **Logs** del servicio en Render.
+
+## Subirlo a internet (Railway, pago)
 El proyecto ya está preparado para Railway:
 - `Procfile` → Railway lo arranca con **Gunicorn** (un solo proceso, porque las partidas en vivo viven en memoria).
 - `.python-version` → versión de Python.

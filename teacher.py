@@ -5,12 +5,13 @@ import json
 import random
 
 from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
+from werkzeug.security import generate_password_hash
 
 import db
-from common import (ACTIVITIES, SCENES, all_scenes, current_teacher_id, lesson_activities, lesson_step_keys,
-                    lesson_steps, lesson_topic_rows, lesson_words, make_pin, make_student_username, parse_avatar,
-                    parse_slots, safe_int, teacher_required)
-from seed import save_questions
+from common import (ACTIVITIES, SCENES, admin_required, all_scenes, current_teacher_id, lesson_activities,
+                    lesson_step_keys, lesson_steps, lesson_topic_rows, lesson_words, make_pin,
+                    make_student_username, parse_avatar, parse_slots, safe_int, teacher_required, username_taken)
+from seed import save_questions, seed_teacher
 
 bp = Blueprint("teacher", __name__, url_prefix="/profe")
 
@@ -131,6 +132,36 @@ def students():
     course = request.args.get("curso", "")
     rows = student_progress(course)
     return render_template("teacher/students.html", students=rows, courses=courses(), course=course, page="students")
+
+
+# ------------------------------------------------------------ profesores (solo administradora/admin)
+@bp.route("/profesores", methods=["GET", "POST"])
+@admin_required
+def teachers():
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()[:80]
+        username = request.form.get("username", "").strip().lower()[:40]
+        password = request.form.get("password", "")
+        error = None
+        if not name or not username or not password:
+            error = "Completá todos los campos."
+        elif not username.isalnum():
+            error = "El usuario solo puede tener letras y números (sin espacios)."
+        elif len(password) < 6:
+            error = "La contraseña tiene que tener al menos 6 caracteres."
+        elif username_taken(username):
+            error = "Ese usuario ya existe. Probá con otro."
+        if error:
+            flash(error, "error")
+        else:
+            tid = db.execute("INSERT INTO teachers (name, username, password_hash, role) VALUES (%s,%s,%s,%s)",
+                             (name, username, generate_password_hash(password), "teacher"))
+            seed_teacher(tid)
+            flash(f"Se creó la cuenta de profe para {name} 🎉", "ok")
+        return redirect(url_for("teacher.teachers"))
+
+    rows = db.query("SELECT id, name, username, role, created_at FROM teachers ORDER BY (role='admin') DESC, name")
+    return render_template("teacher/teachers.html", teachers=rows, page="teachers")
 
 
 @bp.route("/alumnos/<int:sid>")

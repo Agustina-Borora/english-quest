@@ -33,7 +33,8 @@ def login():
     teacher = db.query_one("SELECT * FROM teachers WHERE username=%s", (username,))
     if teacher and check_password_hash(teacher["password_hash"], secret):
         session.clear()
-        session.update(role="teacher", teacher_id=teacher["id"], name=teacher["name"])
+        session.update(role="teacher", teacher_id=teacher["id"], name=teacher["name"],
+                       teacher_role=teacher["role"])
         return redirect(nxt if nxt and nxt.startswith("/profe") else url_for("teacher.home"))
 
     student = db.query_one("SELECT * FROM students WHERE username=%s", (username,))
@@ -57,6 +58,13 @@ def _code_from_next(nxt):
 
 @bp.route("/registro", methods=["GET", "POST"])
 def register():
+    """Solo sirve para crear la primera cuenta (administradora) cuando la base está vacía.
+    Con profes ya creados, el registro se cierra: las nuevas cuentas de profe las crea
+    la administradora desde su panel (/profe/profesores)."""
+    bootstrap = not db.query_one("SELECT id FROM teachers LIMIT 1")
+    if not bootstrap:
+        return redirect(url_for("auth.login"))
+
     if request.method == "GET":
         return render_template("register.html")
     name = request.form.get("name", "").strip()[:80]
@@ -75,11 +83,11 @@ def register():
         flash(error, "error")
         return render_template("register.html", name=name, username=username)
 
-    tid = db.execute("INSERT INTO teachers (name, username, password_hash) VALUES (%s,%s,%s)",
-                     (name, username, generate_password_hash(password)))
+    tid = db.execute("INSERT INTO teachers (name, username, password_hash, role) VALUES (%s,%s,%s,%s)",
+                     (name, username, generate_password_hash(password), "admin"))
     seed_teacher(tid)
     session.clear()
-    session.update(role="teacher", teacher_id=tid, name=name)
+    session.update(role="teacher", teacher_id=tid, name=name, teacher_role="admin")
     flash("¡Cuenta creada! Te cargamos temas, lecciones y juegos de ejemplo para empezar 🎉", "ok")
     return redirect(url_for("teacher.home"))
 

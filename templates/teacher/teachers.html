@@ -1,0 +1,42 @@
+{% extends "teacher/layout.html" %}
+{% block title %}Profesores · Panel{% endblock %}
+{% block main %}
+<div class="page-head">
+  <div><h1>👩‍🏫 Profesores</h1><p>Creá cuentas para otras/os profes. Cada una tiene sus propios temas, lecciones y alumnos.</p></div>
+</div>
+
+<div class="grid2" style="grid-template-columns:minmax(260px,360px) 1fr;align-items:start">
+  <form class="card" method="post">
+    <h2>➕ Nueva cuenta de profe</h2>
+    <label class="lbl">Nombre</label>
+    <input class="field" name="name" placeholder="ej: Profe Laura" required>
+    <label class="lbl">Usuario (letras y números)</label>
+    <input class="field" name="username" placeholder="ej: laura" autocapitalize="none" required>
+    <label class="lbl">Contraseña (mínimo 6)</label>
+    <input class="field" name="password" type="password" minlength="6" required>
+    <p class="muted" style="font-size:.9rem">Le cargamos temas, lecciones y juegos de ejemplo para que empiece a probar.</p>
+    <button class="btn green" style="width:100%">Crear cuenta ✔</button>
+  </form>
+
+  <div class="card">
+    <h2 style="margin-top:0">Cuentas de profe</h2>
+    {% if teachers %}
+    <div class="table-wrap">
+      <table class="t">
+        <tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Creada</th></tr>
+        {% for t in teachers %}
+        <tr>
+          <td>{{ t.name }}</td>
+          <td><span class="code">{{ t.username }}</span></td>
+          <td>{{ '👑 Admin' if t.role == 'admin' else 'Profe' }}</td>
+          <td>{{ t.created_at.strftime('%d/%m/%Y') if t.created_at }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><span class="big">👩‍🏫</span>Todavía no hay otras cuentas de profe.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

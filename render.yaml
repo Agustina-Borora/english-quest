@@ -1,0 +1,19 @@
+# Configuración para Render (https://render.com) — plan gratuito.
+# En Render: New > Blueprint > elegir este repositorio. Te va a pedir el valor de MYSQL_URL.
+services:
+  - type: web
+    name: english-quest
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class gthread --workers 1 --threads 100 --timeout 0 --bind 0.0.0.0:$PORT app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MYSQL_URL        # la URL de Aiven o TiDB (mysql://usuario:clave@host:puerto/base)
+        sync: false
+      - key: DB_SSL
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true

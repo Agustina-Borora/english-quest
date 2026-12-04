@@ -77,6 +77,67 @@ TOPICS = [
         ("black", "negro", "⚫", "My cat is black."),
         ("white", "blanco", "⚪", "Snow is white."),
     ]),
+    # --- Lugares para 6.º y 7.º (van con los escenarios nuevos)
+    ("In the City", "En la ciudad", "🏙️", "#5b6ee1", [
+        ("bank", "banco", "🏦", "The bank is big."),
+        ("bakery", "panadería", "🥐", "I buy bread at the bakery."),
+        ("traffic light", "semáforo", "🚦", "The traffic light is red. Stop!"),
+        ("bus stop", "parada de colectivo", "🚏", "I wait at the bus stop."),
+        ("street", "calle", "🛣️", "My street is long."),
+        ("bridge", "puente", "🌉", "The bridge is very big."),
+        ("museum", "museo", "🏛️", "The museum is very old."),
+        ("police station", "comisaría", "🚓", "The police station is near my house."),
+    ]),
+    ("At the Restaurant", "En el restaurante", "🍽️", "#e63946", [
+        ("waiter", "mozo", "🤵", "The waiter is nice."),
+        ("menu", "menú", "📋", "The menu, please."),
+        ("bill", "cuenta", "🧾", "The bill, please!"),
+        ("fork", "tenedor", "🍴", "I eat with a fork."),
+        ("knife", "cuchillo", "🔪", "The knife is sharp."),
+        ("spoon", "cuchara", "🥄", "I eat soup with a spoon."),
+        ("soup", "sopa", "🍲", "The soup is hot."),
+        ("dessert", "postre", "🍰", "I want ice cream for dessert."),
+    ]),
+    ("At the Hospital", "En el hospital", "🏥", "#2ec4b6", [
+        ("doctor", "médico/a", "🧑‍⚕️", "The doctor helps me."),
+        ("nurse", "enfermero/a", "👩‍⚕️", "The nurse is kind."),
+        ("headache", "dolor de cabeza", "🤕", "I have a headache."),
+        ("fever", "fiebre", "🤒", "I have a fever."),
+        ("cough", "tos", "😷", "I have a cough."),
+        ("medicine", "remedio", "💊", "I take my medicine."),
+        ("thermometer", "termómetro", "🌡️", "The nurse has a thermometer."),
+        ("ambulance", "ambulancia", "🚑", "The ambulance is fast."),
+    ]),
+    ("At the Stadium", "En el estadio", "🏟️", "#2a9d3f", [
+        ("ball", "pelota", "⚽", "Kick the ball!"),
+        ("goal", "gol", "🥅", "Goal! We win!"),
+        ("team", "equipo", "👥", "My team is the best!"),
+        ("player", "jugador/a", "🏃", "The player is fast."),
+        ("referee", "árbitro/a", "🟨", "The referee has a whistle."),
+        ("fans", "hinchas", "📣", "The fans are happy."),
+        ("trophy", "trofeo", "🏆", "We win the trophy!"),
+        ("medal", "medalla", "🥇", "I have a gold medal."),
+    ]),
+    ("At the Airport", "En el aeropuerto", "✈️", "#4361ee", [
+        ("plane", "avión", "✈️", "The plane is big."),
+        ("passport", "pasaporte", "🛂", "This is my passport."),
+        ("suitcase", "valija", "🧳", "My suitcase is heavy."),
+        ("ticket", "pasaje", "🎫", "Here is your ticket."),
+        ("pilot", "piloto", "🧑‍✈️", "The pilot is in the plane."),
+        ("flight", "vuelo", "🛫", "My flight is at ten."),
+        ("gate", "puerta de embarque", "🚪", "Go to gate 5."),
+        ("map", "mapa", "🗺️", "Look at the map."),
+    ]),
+    ("At the Library", "En la biblioteca", "📚", "#8d5a3b", [
+        ("book", "libro", "📕", "I like this book."),
+        ("dictionary", "diccionario", "📖", "I use a dictionary."),
+        ("shelf", "estante", "📚", "The books are on the shelf."),
+        ("librarian", "bibliotecario/a", "🧑‍💼", "The librarian is nice."),
+        ("magazine", "revista", "📰", "My dad reads a magazine."),
+        ("comic", "historieta", "💬", "I like comics."),
+        ("computer", "computadora", "💻", "I use the computer."),
+        ("quiet", "silencio", "🤫", "Be quiet, please!"),
+    ]),
 ]
 
 # (título, descripción, escena, índice del tema, actividades)
@@ -87,6 +148,63 @@ LESSONS = [
     ("In the Park", "Jugamos al aire libre", "park", 3, "explore,read,write,quiz"),
     ("At the Zoo", "Conocemos a los animales", "zoo", 4, "cards,read,write,quiz"),
     ("At the Beach", "Un día de sol en la playa", "beach", 5, "explore,read,write,quiz"),
+    ("In the City", "Recorremos la ciudad y sus lugares", "city", 7, "explore,cards,read,write,quiz"),
+    ("At the Restaurant", "Pedimos comida en inglés", "restaurant", 8, "explore,cards,read,write,quiz"),
+    ("At the Hospital", "El cuerpo, la salud y el médico", "hospital", 9, "explore,cards,read,write,quiz"),
+    ("At the Stadium", "Deportes, equipos y partidos", "stadium", 10, "explore,cards,read,write,quiz"),
+    ("At the Airport", "Nos vamos de viaje", "airport", 11, "explore,cards,read,write,quiz"),
+    ("At the Library", "Libros, lectura y silencio", "library", 12, "explore,cards,read,write,quiz"),
+]
+
+# Lecciones de los escenarios nuevos (las agrega agregar_lecciones.py a las profes que ya existen)
+NEW_SCENES = ["city", "restaurant", "hospital", "stadium", "airport", "library"]
+NEW_SCENES_MARK = "escenarios_6to_7mo"  # se guarda en seed_marks para no cargarlas dos veces
+
+# Oraciones de la primera versión (más difíciles). Al arrancar se cambian por las nuevas más fáciles,
+# solo si la profe no las editó.
+EASY_SENTENCES_MARK = "oraciones_faciles_v1"
+OLD_SENTENCES = [
+    ("In the City", "bank", "The bank is next to the bakery."),
+    ("In the City", "traffic light", "Turn left at the traffic light."),
+    ("In the City", "bus stop", "I wait for the bus at the bus stop."),
+    ("In the City", "street", "There are many cars in the street."),
+    ("In the City", "bridge", "We walk across the bridge."),
+    ("In the City", "museum", "The museum is opposite the park."),
+    ("In the City", "police station", "The police station is on Main Street."),
+    ("At the Restaurant", "waiter", "The waiter brings our food."),
+    ("At the Restaurant", "menu", "Can I see the menu, please?"),
+    ("At the Restaurant", "bill", "Can we have the bill, please?"),
+    ("At the Restaurant", "fork", "I eat spaghetti with a fork."),
+    ("At the Restaurant", "knife", "Be careful, the knife is sharp."),
+    ("At the Restaurant", "soup", "The soup is very hot."),
+    ("At the Restaurant", "dessert", "For dessert, I'd like a piece of cake."),
+    ("At the Hospital", "doctor", "The doctor checks my heart."),
+    ("At the Hospital", "nurse", "The nurse is very kind."),
+    ("At the Hospital", "fever", "She has a fever, she feels very hot."),
+    ("At the Hospital", "cough", "I have a bad cough."),
+    ("At the Hospital", "medicine", "Take this medicine twice a day."),
+    ("At the Hospital", "thermometer", "The thermometer says 38 degrees."),
+    ("At the Hospital", "ambulance", "The ambulance goes very fast."),
+    ("At the Stadium", "goal", "Our team scores a goal!"),
+    ("At the Stadium", "team", "There are eleven players on a team."),
+    ("At the Stadium", "player", "My favourite player is very fast."),
+    ("At the Stadium", "referee", "The referee shows a yellow card."),
+    ("At the Stadium", "fans", "The fans sing and shout."),
+    ("At the Stadium", "trophy", "The winners get a trophy."),
+    ("At the Stadium", "medal", "She wins a gold medal."),
+    ("At the Airport", "plane", "The plane lands at five o'clock."),
+    ("At the Airport", "passport", "Don't forget your passport!"),
+    ("At the Airport", "suitcase", "My suitcase is very heavy."),
+    ("At the Airport", "pilot", "The pilot flies the plane."),
+    ("At the Airport", "flight", "The flight to London is late."),
+    ("At the Airport", "gate", "Our flight leaves from gate 12."),
+    ("At the Airport", "map", "Look at the map of the city."),
+    ("At the Library", "book", "I'm reading a great book."),
+    ("At the Library", "dictionary", "Look up the word in the dictionary."),
+    ("At the Library", "librarian", "The librarian helps me find a book."),
+    ("At the Library", "comic", "I love reading comics."),
+    ("At the Library", "computer", "We use the computer to do homework."),
+    ("At the Library", "quiet", "Please be quiet in the library."),
 ]
 
 # Juegos rápidos: (título, emoji, segundos, [(emoji, pregunta, [correcta, mal, mal, mal])])
@@ -187,3 +305,59 @@ def seed_teacher(teacher_id):
         gid = db.execute("INSERT INTO quick_games (teacher_id, title, emoji, time_limit) VALUES (%s,%s,%s,%s)",
                          (teacher_id, title, emoji, seconds))
         save_questions(gid, [{"emoji": e, "text": t, "options": o, "correct": 0} for e, t, o in questions])
+
+    # Las profes nuevas ya tienen las lecciones de los escenarios nuevos
+    db.execute("INSERT IGNORE INTO seed_marks (teacher_id, mark) VALUES (%s,%s)", (teacher_id, NEW_SCENES_MARK))
+
+
+def add_new_scene_lessons(teacher_id):
+    """Agrega a una profe que ya existía las lecciones de los escenarios nuevos (con sus temas y palabras).
+    Si ya tiene una lección con ese escenario, la saltea. Devuelve cuántas lecciones agregó."""
+    added = 0
+    for title, desc, scene, topic_index, activities in LESSONS:
+        if scene not in NEW_SCENES:
+            continue
+        if db.query_one("SELECT id FROM lessons WHERE teacher_id=%s AND scene=%s", (teacher_id, scene)):
+            continue
+        t_title, t_es, emoji, color, words = TOPICS[topic_index]
+        row = db.query_one("SELECT id FROM topics WHERE teacher_id=%s AND title=%s", (teacher_id, t_title))
+        if row:
+            tid = row["id"]
+        else:
+            tid = db.execute("INSERT INTO topics (teacher_id, title, title_es, emoji, color) VALUES (%s,%s,%s,%s,%s)",
+                             (teacher_id, t_title, t_es, emoji, color))
+            db.execute_many(
+                "INSERT INTO words (topic_id, word, translation, emoji, sentence, position) VALUES (%s,%s,%s,%s,%s,%s)",
+                [(tid, w, t, e, s, i) for i, (w, t, e, s) in enumerate(words)])
+        pos = db.query_one("SELECT COALESCE(MAX(position), 0) AS p FROM lessons WHERE teacher_id=%s", (teacher_id,))["p"]
+        lid = db.execute(
+            "INSERT INTO lessons (teacher_id, title, description, scene, activities, position) VALUES (%s,%s,%s,%s,%s,%s)",
+            (teacher_id, title, desc, scene, activities, pos + 1))
+        db.execute("INSERT INTO lesson_topics (lesson_id, topic_id) VALUES (%s,%s)", (lid, tid))
+        added += 1
+    return added
+
+
+def apply_pending_updates():
+    """Se corre al arrancar la app: a las profes que ya existían les agrega (una sola vez)
+    las lecciones de los escenarios nuevos. Si después una profe borra alguna, no vuelve a aparecer."""
+    pending = db.query("SELECT t.id, t.name FROM teachers t LEFT JOIN seed_marks m "
+                       "ON m.teacher_id=t.id AND m.mark=%s WHERE m.teacher_id IS NULL", (NEW_SCENES_MARK,))
+    for t in pending:
+        n = add_new_scene_lessons(t["id"])
+        db.execute("INSERT IGNORE INTO seed_marks (teacher_id, mark) VALUES (%s,%s)", (t["id"], NEW_SCENES_MARK))
+        print(f"📚 {t['name']}: se agregaron {n} lecciones nuevas")
+    pending = db.query("SELECT t.id FROM teachers t LEFT JOIN seed_marks m "
+                       "ON m.teacher_id=t.id AND m.mark=%s WHERE m.teacher_id IS NULL", (EASY_SENTENCES_MARK,))
+    for t in pending:
+        simplify_old_sentences(t["id"])
+        db.execute("INSERT IGNORE INTO seed_marks (teacher_id, mark) VALUES (%s,%s)", (t["id"], EASY_SENTENCES_MARK))
+
+
+def simplify_old_sentences(teacher_id):
+    """Cambia las oraciones viejas de los temas nuevos por las versiones fáciles (si la profe no las tocó)."""
+    new = {(t[0], w[0]): w[3] for t in TOPICS for w in t[4]}
+    for title, word, old in OLD_SENTENCES:
+        db.execute("UPDATE words w JOIN topics t ON t.id=w.topic_id SET w.sentence=%s "
+                   "WHERE t.teacher_id=%s AND t.title=%s AND w.word=%s AND w.sentence=%s",
+                   (new[(title, word)], teacher_id, title, word, old))

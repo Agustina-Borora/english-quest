@@ -12,6 +12,9 @@
     <a class="nav {{ 'on' if page=='games' }}" data-tour="games" href="{{ url_for('teacher.games') }}"><span class="i">⚡</span>Juegos rápidos</a>
     <a class="nav {{ 'on' if page=='students' }}" data-tour="students" href="{{ url_for('teacher.students') }}"><span class="i">🧒</span>Alumnos</a>
     <a class="nav {{ 'on' if page=='progress' }}" data-tour="progress" href="{{ url_for('teacher.progress') }}"><span class="i">📈</span>Progreso</a>
+    {% if session.teacher_role == 'admin' %}
+    <a class="nav {{ 'on' if page=='teachers' }}" href="{{ url_for('teacher.teachers') }}"><span class="i">👩‍🏫</span>Profesores</a>
+    {% endif %}
     <a class="nav" href="#" data-tour-start data-tour="help"><span class="i">❓</span>Tutorial</a>
     <div class="spacer"></div>
     <div class="who">👩‍🏫 {{ session.name }}<br><a href="{{ url_for('auth.logout') }}">Cerrar sesión</a></div>

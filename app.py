@@ -23,6 +23,12 @@ import time
 from flask import Flask, session
 from pymysql.err import OperationalError
 
+# En Windows, si la consola usa una página de códigos vieja (cp1252), los emojis de los
+# prints de abajo rompen el arranque con UnicodeEncodeError. Forzamos UTF-8 siempre.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 import config
 import db
 import live  # noqa: F401  (registra los eventos de la clase rápida)
@@ -52,6 +58,8 @@ def prepare_database(tries=1):
     for attempt in range(1, tries + 1):
         try:
             db.init_db()
+            from seed import apply_pending_updates
+            apply_pending_updates()
             return
         except OperationalError as e:
             if attempt == tries:
